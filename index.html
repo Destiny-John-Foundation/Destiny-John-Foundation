@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Destiny John Foundation - Home</title>
     <meta name="description" content="The Destiny John Foundation is dedicated to reducing under-5 child mortality and enhancing child wellbeing in Sierra Leone through healthcare, education, and community support.">
+    <meta name="theme-color" content="#1A365D">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Destiny John Foundation - Every Child Deserves a Chance">
+    <meta property="og:description" content="Reducing under-5 child mortality and improving child wellbeing in Sierra Leone through healthcare, education, and community support.">
+    <meta property="og:image" content="assets/project-djf-images/image14.jpeg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "name": "Destiny John Foundation",
+      "description": "Reducing under-5 child mortality and improving child wellbeing in Sierra Leone through healthcare, education, and community support.",
+      "email": "info@destinyjohnfoundation.org",
+      "address": { "@type": "PostalAddress", "addressLocality": "Freetown", "addressCountry": "SL" },
+      "areaServed": "Sierra Leone"
+    }
+    </script>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1091,9 +1107,33 @@
             .cause-card,
             .program-card { min-height: 0; }
         }
+
+        /* =========================================
+           20. POLISH: ACCESSIBILITY & FEEDBACK
+           ========================================= */
+        .skip-link { position: absolute; left: 16px; top: -60px; background: var(--primary-color); color: white; padding: 10px 18px; border-radius: 8px; font-weight: 600; z-index: 3000; transition: top 0.2s; }
+        .skip-link:focus { top: 12px; }
+
+        a:focus-visible, button:focus-visible, summary:focus-visible, .menu-toggle:focus-visible,
+        [role="button"]:focus-visible, input:focus-visible {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 3px;
+        }
+        .hero a:focus-visible, .hero button:focus-visible { outline-color: white; }
+
+        .newsletter-status { margin: 10px 0 0; min-height: 1.4em; font-size: 0.9rem; font-weight: 600; color: white; }
+        .newsletter-status.error { color: #FED7D7; }
+        .footer-reg { display: inline-block; margin-top: 6px; font-size: 0.85rem; font-weight: 600; color: var(--primary-color); }
+        a.fb-follow-btn { text-decoration: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
     </style>
 </head>
 <body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- HEADER -->
     <header>
@@ -1116,6 +1156,7 @@
         </div>
     </header>
 
+    <main id="main-content">
     <!-- HERO SECTION WITH CAROUSEL -->
     <section class="hero">
         <div class="carousel-container">
@@ -1180,7 +1221,7 @@
             <div class="causes-grid">
                 <!-- Cause 1 -->
                 <div class="cause-card">
-                    <div class="cause-image" style="background-image: url('assets/project-djf-images/image19.jpeg');">
+                    <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image19.jpeg');">
                         <span class="cause-badge">Urgent</span>
                     </div>
                     <div class="cause-content">
@@ -1191,7 +1232,7 @@
                                 <span>Raised: Le 12,450</span>
                                 <span>Goal: Le 120,000</span>
                             </div>
-                            <div class="progress-bar">
+                            <div class="progress-bar" role="progressbar" aria-label="Funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
                                 <div class="progress-fill" style="width: 50%;"></div>
                             </div>
                         </div>
@@ -1201,7 +1242,7 @@
 
                 <!-- Cause 2 -->
                 <div class="cause-card">
-                    <div class="cause-image" style="background-image: url('assets/project-djf-images/image41.jpeg');">
+                    <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image41.jpeg');">
                         <span class="cause-badge">Ongoing</span>
                     </div>
                     <div class="cause-content">
@@ -1212,7 +1253,7 @@
                                 <span>Raised: Le 8,200</span>
                                 <span>Goal: Le 50,000</span>
                             </div>
-                            <div class="progress-bar">
+                            <div class="progress-bar" role="progressbar" aria-label="Funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
                                 <div class="progress-fill" style="width: 55%;"></div>
                             </div>
                         </div>
@@ -1222,7 +1263,7 @@
 
                 <!-- Cause 3 -->
                 <div class="cause-card">
-                    <div class="cause-image" style="background-image: url('assets/project-djf-images/image35.jpeg');">
+                    <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image35.jpeg');">
                         <span class="cause-badge">New</span>
                     </div>
                     <div class="cause-content">
@@ -1233,7 +1274,7 @@
                                 <span>Raised: Le 5,600</span>
                                 <span>Goal: Le 200,000</span>
                             </div>
-                            <div class="progress-bar">
+                            <div class="progress-bar" role="progressbar" aria-label="Funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28">
                                 <div class="progress-fill" style="width: 28%;"></div>
                             </div>
                         </div>
@@ -1243,7 +1284,7 @@
 
                 <!-- Cause 4 -->
                 <div class="cause-card">
-                    <div class="cause-image" style="background-image: url('assets/project-djf-images/image39.jpeg');">
+                    <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image39.jpeg');">
                         <span class="cause-badge">Critical</span>
                     </div>
                     <div class="cause-content">
@@ -1254,7 +1295,7 @@
                                 <span>Raised: Le 15,800</span>
                                 <span>Goal: Le 80,000</span>
                             </div>
-                            <div class="progress-bar">
+                            <div class="progress-bar" role="progressbar" aria-label="Funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
                                 <div class="progress-fill" style="width: 40%;"></div>
                             </div>
                         </div>
@@ -1264,7 +1305,7 @@
 
                 <!-- Cause 5 -->
                 <div class="cause-card">
-                    <div class="cause-image" style="background-image: url('assets/project-djf-images/image37.jpeg');">
+                    <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image37.jpeg');">
                         <span class="cause-badge">Ongoing</span>
                     </div>
                     <div class="cause-content">
@@ -1275,7 +1316,7 @@
                                 <span>Raised: Le 9,400</span>
                                 <span>Goal: Le 60,000</span>
                             </div>
-                            <div class="progress-bar">
+                            <div class="progress-bar" role="progressbar" aria-label="Funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45">
                                 <div class="progress-fill" style="width: 45%;"></div>
                             </div>
                         </div>
@@ -1285,7 +1326,7 @@
 
                 <!-- Cause 6 -->
                 <div class="cause-card">
-                    <div class="cause-image" style="background-image: url('assets/project-djf-images/image12.jpeg');">
+                    <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image12.jpeg');">
                         <span class="cause-badge">Urgent</span>
                     </div>
                     <div class="cause-content">
@@ -1296,7 +1337,7 @@
                                 <span>Raised: Le 22,100</span>
                                 <span>Goal: Le 150,000</span>
                             </div>
-                            <div class="progress-bar">
+                            <div class="progress-bar" role="progressbar" aria-label="Funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
                                 <div class="progress-fill" style="width: 35%;"></div>
                             </div>
                         </div>
@@ -1315,7 +1356,7 @@
         </div>
         <div class="programs-grid">
             <div class="program-card">
-                <div class="program-image" style="background-image: url('assets/project-djf-images/image40.jpeg');"></div>
+                <div class="program-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image40.jpeg');"></div>
                 <div class="program-content">
                     <h3>Healthcare Access</h3>
                     <p>Providing direct pediatric medical intervention and training frontline healthcare workers to save young lives.</p>
@@ -1323,7 +1364,7 @@
                 </div>
             </div>
             <div class="program-card">
-                <div class="program-image" style="background-image: url('assets/project-djf-images/image32.jpeg');"></div>
+                <div class="program-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image32.jpeg');"></div>
                 <div class="program-content">
                     <h3>Education Support</h3>
                     <p>Ensuring every child has access to quality education and the resources they need to learn and thrive.</p>
@@ -1331,7 +1372,7 @@
                 </div>
             </div>
             <div class="program-card">
-                <div class="program-image" style="background-image: url('assets/project-djf-images/image43.jpeg');"></div>
+                <div class="program-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image43.jpeg');"></div>
                 <div class="program-content">
                     <h3>Community Engagement</h3>
                     <p>Working directly with families and communities to create sustainable, long-term positive change.</p>
@@ -1341,7 +1382,7 @@
 
             <!-- Program 4 -->
             <div class="program-card">
-                <div class="program-image" style="background-image: url('assets/project-djf-images/image44.jpeg');"></div>
+                <div class="program-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image44.jpeg');"></div>
                 <div class="program-content">
                     <h3>Mentorship Program</h3>
                     <p>Pairing vulnerable youth with trained mentors who provide guidance, emotional support, and career development.</p>
@@ -1351,7 +1392,7 @@
 
             <!-- Program 5 -->
             <div class="program-card">
-                <div class="program-image" style="background-image: url('assets/project-djf-images/image20.jpeg');"></div>
+                <div class="program-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image20.jpeg');"></div>
                 <div class="program-content">
                     <h3>Nutrition & Wellness</h3>
                     <p>Delivering balanced meals and nutrition education to fight childhood malnutrition and promote healthy growth.</p>
@@ -1361,7 +1402,7 @@
 
             <!-- Program 6 -->
             <div class="program-card">
-                <div class="program-image" style="background-image: url('assets/project-djf-images/image42.jpeg');"></div>
+                <div class="program-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image42.jpeg');"></div>
                 <div class="program-content">
                     <h3>Youth Empowerment</h3>
                     <p>Equipping young people with vocational skills, leadership training, and entrepreneurship opportunities.</p>
@@ -1386,7 +1427,8 @@
             </div>
             <div class="why-us-image">
                 <img src="assets/project-djf-images/image4.jpeg" alt="Children smiling and playing">
-                <div class="experience-badge"><span class="years">2026</span><span class="text">Years of<br>Excellence</span></div>
+                <!-- EDIT: replace [Year] with the year the foundation was founded -->
+                <div class="experience-badge"><span class="years">[Year]</span><span class="text">Year<br>Founded</span></div>
             </div>
         </div>
     </section>
@@ -1425,188 +1467,71 @@
         </div>
     </section>
 
-    <!-- FACEBOOK LIVE POSTS SECTION -->
+    <!-- FACEBOOK UPDATES SECTION (EDIT: replace the link, photos and text with your real Facebook posts) -->
     <section class="fb-live-section">
         <div class="fb-section-header">
-            <h2>📺 Facebook Live & Updates</h2>
-            <p>Stay connected with our community! Watch our latest live streams, announcements, and behind-the-scenes moments from the field.</p>
+            <h2>📺 Facebook Updates</h2>
+            <p>Stay connected with our community! Follow our page for announcements, event updates, and moments from the field.</p>
         </div>
         
         <div class="fb-posts-grid">
-            <!-- Facebook Post 1 - LIVE -->
             <div class="fb-post-card">
                 <div class="fb-post-header">
                     <div class="fb-avatar">DJF</div>
                     <div class="fb-user-info">
-                        <div class="fb-user-name">
-                            Destiny John Foundation
-                            <span class="fb-verified">
-                                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            </span>
-                        </div>
-                        <div class="fb-timestamp">
-                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                            2 hours ago · 🌍 Public
-                        </div>
-                    </div>
-                    <div class="fb-live-badge">
-                        <span class="fb-live-dot"></span>
-                        LIVE
+                        <div class="fb-user-name">Destiny John Foundation</div>
                     </div>
                 </div>
                 <div class="fb-post-content">
                     <div class="fb-post-text">
-                        🔴 <strong>LIVE NOW:</strong> Join us as we visit the pediatric ward in Freetown to deliver medical supplies and meet the incredible children whose lives you've helped transform! <a href="#">#DestinyJohnFoundation</a> <a href="#">#HealthcareHeroes</a>
+                        🏥 <strong>OUTREACH:</strong> We visited the pediatric ward in Freetown to deliver medical supplies and meet the children your support helps. #DestinyJohnFoundation #HealthcareHeroes
                     </div>
-                    <div class="fb-post-image" style="background-image: url('assets/project-djf-images/image19.jpeg');">
-                        <div class="fb-post-image-overlay">
-                            <div class="fb-play-btn">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="fb-post-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image19.jpeg');"></div>
                 </div>
-                <div class="fb-post-stats">
-                    <div class="fb-reactions">
-                        <div class="fb-reaction-icons">
-                            <span class="fb-reaction-icon fb-reaction-like">👍</span>
-                            <span class="fb-reaction-icon fb-reaction-love">❤️</span>
-                            <span class="fb-reaction-icon fb-reaction-care">🤗</span>
-                        </div>
-                        <span>2.4K</span>
-                    </div>
-                    <span>347 Comments · 89 Shares</span>
-                </div>
-                <div class="fb-post-actions">
-                    <button class="fb-action-btn">
-                        <svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
-                        <span>Like</span>
-                    </button>
-                    <button class="fb-action-btn">
-                        <svg viewBox="0 0 24 24"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
-                        <span>Comment</span>
-                    </button>
-                    <button class="fb-action-btn">
-                        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
-                        <span>Share</span>
-                    </button>
-                </div>
-                <button class="fb-follow-btn">
-                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 16H6v-.99c0-2 4-3.08 6-3.08s6 1.08 6 3.08V20zm2-9h-4V4h4v7z"/></svg>
-                    Follow Page
-                </button>
+                <a href="https://www.facebook.com/" class="fb-follow-btn" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                    View on Facebook
+                </a>
             </div>
 
-            <!-- Facebook Post 2 - Video -->
             <div class="fb-post-card">
                 <div class="fb-post-header">
                     <div class="fb-avatar">DJF</div>
                     <div class="fb-user-info">
-                        <div class="fb-user-name">
-                            Destiny John Foundation
-                            <span class="fb-verified">
-                                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            </span>
-                        </div>
-                        <div class="fb-timestamp">
-                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                            Yesterday at 3:00 PM · 🌍 Public
-                        </div>
+                        <div class="fb-user-name">Destiny John Foundation</div>
                     </div>
                 </div>
                 <div class="fb-post-content">
                     <div class="fb-post-text">
                         🎉 <strong>INCREDIBLE MILESTONE!</strong> Today we celebrated the graduation of 25 new community health workers who are now ready to serve rural villages across Sierra Leone. Your support made this possible! 🙏
                     </div>
-                    <div class="fb-post-image" style="background-image: url('assets/project-djf-images/image33.jpeg');">
-                        <div class="fb-post-image-overlay">
-                            <div class="fb-play-btn">
-                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="fb-post-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image33.jpeg');"></div>
                 </div>
-                <div class="fb-post-stats">
-                    <div class="fb-reactions">
-                        <div class="fb-reaction-icons">
-                            <span class="fb-reaction-icon fb-reaction-like">👍</span>
-                            <span class="fb-reaction-icon fb-reaction-love">❤️</span>
-                            <span class="fb-reaction-icon fb-reaction-care">🤗</span>
-                        </div>
-                        <span>1.8K</span>
-                    </div>
-                    <span>212 Comments · 156 Shares</span>
-                </div>
-                <div class="fb-post-actions">
-                    <button class="fb-action-btn">
-                        <svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
-                        <span>Like</span>
-                    </button>
-                    <button class="fb-action-btn">
-                        <svg viewBox="0 0 24 24"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
-                        <span>Comment</span>
-                    </button>
-                    <button class="fb-action-btn">
-                        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
-                        <span>Share</span>
-                    </button>
-                </div>
+                <a href="https://www.facebook.com/" class="fb-follow-btn" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                    View on Facebook
+                </a>
             </div>
 
-            <!-- Facebook Post 3 - Announcement -->
             <div class="fb-post-card">
                 <div class="fb-post-header">
                     <div class="fb-avatar">DJF</div>
                     <div class="fb-user-info">
-                        <div class="fb-user-name">
-                            Destiny John Foundation
-                            <span class="fb-verified">
-                                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                            </span>
-                        </div>
-                        <div class="fb-timestamp">
-                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                            October 12 at 10:00 AM · 🌍 Public
-                        </div>
+                        <div class="fb-user-name">Destiny John Foundation</div>
                     </div>
                 </div>
                 <div class="fb-post-content">
                     <div class="fb-post-text">
                         📚 <strong>BACK TO SCHOOL UPDATE:</strong> We've just completed distributing 1,200 school kits to children in 8 different districts! Thank you to every donor who made this possible. Every child deserves a chance to learn! ✏️📖
                     </div>
-                    <div class="fb-post-image" style="background-image: url('assets/project-djf-images/image41.jpeg');">
-                    </div>
+                    <div class="fb-post-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image41.jpeg');"></div>
                 </div>
-                <div class="fb-post-stats">
-                    <div class="fb-reactions">
-                        <div class="fb-reaction-icons">
-                            <span class="fb-reaction-icon fb-reaction-like">👍</span>
-                            <span class="fb-reaction-icon fb-reaction-love">❤️</span>
-                            <span class="fb-reaction-icon fb-reaction-care">🤗</span>
-                        </div>
-                        <span>3.1K</span>
-                    </div>
-                    <span>489 Comments · 234 Shares</span>
-                </div>
-                <div class="fb-post-actions">
-                    <button class="fb-action-btn">
-                        <svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
-                        <span>Like</span>
-                    </button>
-                    <button class="fb-action-btn">
-                        <svg viewBox="0 0 24 24"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/></svg>
-                        <span>Comment</span>
-                    </button>
-                    <button class="fb-action-btn">
-                        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
-                        <span>Share</span>
-                    </button>
-                </div>
-                <button class="fb-follow-btn">
-                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 16H6v-.99c0-2 4-3.08 6-3.08s6 1.08 6 3.08V20zm2-9h-4V4h4v7z"/></svg>
-                    Follow Page
-                </button>
+                <a href="https://www.facebook.com/" class="fb-follow-btn" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                    View on Facebook
+                </a>
             </div>
+
         </div>
     </section>
 
@@ -1689,6 +1614,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- FLOATING NEWSLETTER SECTION -->
     <div class="newsletter-wrapper">
         <div class="newsletter-card">
@@ -1698,10 +1625,13 @@
             <div class="newsletter-content">
                 <h2>Subscribe to our newsletter to get updates on our latest programs</h2>
                 <p>Stay informed about our initiatives, success stories, and ways you can help children in Sierra Leone.</p>
-                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
-                    <input type="email" placeholder="Enter your email address" required>
+                <!-- EDIT: replace YOUR_NEWSLETTER_FORM_ID with your real Formspree form ID -->
+                <form class="newsletter-form" id="newsletterForm" action="https://formspree.io/f/YOUR_NEWSLETTER_FORM_ID" method="POST">
+                    <input type="email" name="email" placeholder="Enter your email address" aria-label="Email address for newsletter" autocomplete="email" required>
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;">
                     <button type="submit">Subscribe</button>
                 </form>
+                <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
             </div>
         </div>
     </div>
@@ -1777,7 +1707,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2026 Destiny John Foundation. All rights reserved. | Built with ❤️ for the children of Sierra Leone.</p>
+                <p>© 2026 Destiny John Foundation. All rights reserved. | Built with ❤️ for the children of Sierra Leone.<br><span class="footer-reg">Registered Non-Profit Organization · Registration No. [Your Registration Number]</span></p>
                 <div class="footer-links">
                     <a href="#">Privacy Policy</a>
                     <a href="#">Terms of Use</a>
@@ -1789,7 +1719,7 @@
     </footer>
 
     <!-- FLOATING WHATSAPP BUTTON (fixed: follows the user while scrolling) -->
-    <a href="https://wa.me/+23278383134" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <a href="https://wa.me/+23278383134" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
             <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
         </a>
 
@@ -1829,6 +1759,7 @@
             dots.forEach(dot => dot.classList.remove('active'));
             slides[index].classList.add('active');
             dots[index].classList.add('active');
+            dots.forEach((d, i) => d.setAttribute('aria-current', i === index ? 'true' : 'false'));
             heroTitle.innerHTML = slideData[index].title;
             heroDesc.textContent = slideData[index].desc;
             currentSlide = index;
@@ -1844,7 +1775,10 @@
             updateSlide(prev);
         }
 
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function startCarousel() {
+            clearInterval(slideInterval);
+            if (prefersReducedMotion) return;
             slideInterval = setInterval(nextSlide, 5000);
         }
 
@@ -1872,6 +1806,15 @@
         });
 
         startCarousel();
+
+        // Pause the banner while someone is hovering or focused on it (desktop)
+        const heroEl = document.querySelector('.hero');
+        if (window.matchMedia('(hover: hover)').matches) {
+            heroEl.addEventListener('mouseenter', () => clearInterval(slideInterval));
+            heroEl.addEventListener('mouseleave', startCarousel);
+        }
+        heroEl.addEventListener('focusin', () => clearInterval(slideInterval));
+        heroEl.addEventListener('focusout', startCarousel);
 
         // Scroll to Top Logic
         const scrollTopBtn = document.getElementById('scrollTopBtn');
@@ -1947,6 +1890,12 @@
             });
         });
 
+        document.querySelectorAll('.cause-image, .program-image, .fb-post-image').forEach(div => {
+            div.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); div.click(); }
+            });
+        });
+
         lightboxClose.addEventListener('click', (e) => {
             e.stopPropagation();
             lightbox.classList.remove('active');
@@ -1973,10 +1922,6 @@
                 setTimeout(() => {
                     lightboxImg.style.filter = 'none';
                 }, 1500);
-                
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText('Screenshots of foundation images are disabled for privacy and copyright protection.');
-                }
             }
         });
 
@@ -2024,10 +1969,6 @@
                         slide.style.filter = 'none';
                     });
                 }, 1500);
-                
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText('Screenshots of foundation images are disabled for privacy and copyright protection.');
-                }
             }
         });
 
@@ -2061,25 +2002,30 @@
 
         startTestiCarousel();
         
-        // FACEBOOK POST INTERACTIONS
-        document.querySelectorAll('.fb-action-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const action = this.querySelector('span')?.textContent || 'Action';
-                alert(`Thank you for your interest! In a live implementation, this would ${action.toLowerCase()} the post on Facebook.`);
-            });
-        });
-        
-        document.querySelectorAll('.fb-follow-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                window.open('https://facebook.com', '_blank');
-            });
-        });
-        
-        document.querySelectorAll('.fb-play-btn').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                alert('🎥 Video player would open here. Connect your Facebook Live stream or uploaded video URL to enable playback.');
-            });
+        // NEWSLETTER SIGN-UP (shows success only if the form was really sent)
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterStatus = document.getElementById('newsletterStatus');
+        newsletterForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = newsletterForm.querySelector('button');
+            newsletterStatus.className = 'newsletter-status';
+            newsletterStatus.textContent = '';
+            btn.disabled = true;
+            try {
+                const res = await fetch(newsletterForm.action, {
+                    method: 'POST',
+                    body: new FormData(newsletterForm),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!res.ok) throw new Error('Request failed');
+                newsletterForm.reset();
+                newsletterStatus.textContent = 'Thank you for subscribing!';
+            } catch (err) {
+                newsletterStatus.className = 'newsletter-status error';
+                newsletterStatus.textContent = 'Sorry, we could not sign you up right now. Please try again later.';
+            } finally {
+                btn.disabled = false;
+            }
         });
     </script>
 
