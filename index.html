@@ -48,7 +48,7 @@
         html { 
             scroll-behavior: smooth; 
             overflow-x: hidden; 
-            overflow-y: scroll; /* FIXED: Always show scrollbar to prevent horizontal shift */
+            overflow-y: scroll;
         }
         body { 
             font-family: var(--font-body); 
@@ -80,7 +80,7 @@
         .btn-outline:hover { background-color: var(--primary-color); color: white; }
 
         /* =========================================
-           4. HEADER & NAVIGATION
+           4. HEADER & NAVIGATION (UPDATED: DROPDOWN ADDED)
            ========================================= */
         header { background-color: var(--bg-white); box-shadow: 0 2px 15px rgba(26, 54, 93, 0.08); position: sticky; top: 0; z-index: 1000; padding: 10px 0; }
         .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 5px 20px; max-width: 1100px; margin: 0 auto; position: relative; }
@@ -88,17 +88,83 @@
         .logo img { height: 90px; width: auto; object-fit: contain; }
         .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; color: var(--primary-color); padding: 5px; }
         nav ul { display: flex; list-style: none; gap: 18px; align-items: center; }
+        nav li { position: relative; }
         nav a { font-weight: 600; color: var(--text-dark); transition: color 0.3s; font-size: 0.9rem; }
         nav a:hover, nav a.active { color: var(--secondary-color); }
         nav .btn-primary { padding: 10px 24px; font-size: 0.9rem; color: white !important; }
 
+        /* DROPDOWN STYLES */
+        .has-dropdown > a::after {
+            content: ' ▾';
+            font-size: 0.75rem;
+            opacity: 0.6;
+            margin-left: 3px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--bg-white);
+            min-width: 210px;
+            box-shadow: 0 12px 35px rgba(26, 54, 93, 0.15);
+            border-radius: 12px;
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border: 1px solid rgba(26, 54, 93, 0.06);
+        }
+
+        .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid var(--bg-white);
+        }
+
+        nav li.has-dropdown:hover .dropdown-menu,
+        nav li.has-dropdown:focus-within .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu a {
+            padding: 11px 22px;
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--bg-light);
+            color: var(--secondary-color);
+            padding-left: 28px;
+        }
+
         /* =========================================
-           5. HERO SECTION & CAROUSEL (FIXED: NO MORE SHAKING)
+           5. HERO SECTION & CAROUSEL
            ========================================= */
         .hero { 
             color: white; 
             text-align: center; 
-            padding: 150px 20px 130px; /* bottom padding keeps space between the hero buttons and the controls row */
+            padding: 150px 20px 130px;
             position: relative; 
             height: 80vh;
             min-height: 560px;
@@ -106,9 +172,9 @@
             align-items: center; 
             justify-content: center; 
             overflow: hidden;
-            overflow-anchor: none; /* FIXED: Stops browser scroll anchoring from shifting the page */
+            overflow-anchor: none;
             contain: layout style paint;
-            isolation: isolate; /* FIXED: Creates new stacking context */
+            isolation: isolate;
         }
         .hero::after { 
             content: ''; 
@@ -169,13 +235,12 @@
             pointer-events: none;
         }
         
-        /* FIXED: Hero content has fixed minimum height to prevent text change reflow */
         .hero-content { 
             position: relative; 
             z-index: 2; 
             max-width: 800px;
             width: 100%;
-            min-height: 280px; /* FIXED: Prevents height changes when text updates */
+            min-height: 280px;
         }
         
         .hero h1 { 
@@ -184,7 +249,7 @@
             margin-bottom: 20px; 
             line-height: 1.2; 
             text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-            min-height: 4.4rem; /* FIXED: Prevents layout shift when title text changes */
+            min-height: 4.4rem;
         }
         .hero p { 
             color: rgba(255,255,255,0.95); 
@@ -192,7 +257,7 @@
             max-width: 750px; 
             margin: 0 auto 35px auto; 
             text-shadow: 0 1px 5px rgba(0,0,0,0.3);
-            min-height: 3.5rem; /* FIXED: Prevents layout shift when description text changes */
+            min-height: 3.5rem;
         }
         .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
 
@@ -201,7 +266,6 @@
         .dot:hover { background: rgba(255,255,255,0.7); }
         .dot.active { background: var(--secondary-color); transform: scale(1.3); }
 
-        /* CONTROLS: Previous / Next flank the dots at the bottom-center; WhatsApp sits in the bottom-right corner (nothing overlaps the banner text) */
         .carousel-btn {
             position: absolute; bottom: 22px; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px); border: 2px solid rgba(255, 255, 255, 0.3); color: white;
@@ -233,7 +297,7 @@
         }
 
         /* =========================================
-           6. IMPACT STATISTICS SECTION (FIXED: COMPLETELY ISOLATED)
+           6. IMPACT STATISTICS SECTION
            ========================================= */
         .impact-stats { 
             background: linear-gradient(135deg, var(--secondary-color) 0%, #ff7676 100%); 
@@ -241,10 +305,10 @@
             color: white; 
             position: relative; 
             overflow: hidden;
-            contain: layout paint style; /* FIXED: Isolates from hero transitions */
-            isolation: isolate; /* FIXED: Creates independent stacking context */
-            transform: translate3d(0, 0, 0); /* FIXED: Forces own GPU layer */
-            backface-visibility: hidden; /* FIXED: Prevents rendering flicker */
+            contain: layout paint style;
+            isolation: isolate;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
         }
         .impact-stats::before { 
             content: ''; 
@@ -255,7 +319,7 @@
             height: 400px; 
             background: rgba(255,255,255,0.1); 
             border-radius: 50%;
-            pointer-events: none; /* FIXED: Prevents interaction issues */
+            pointer-events: none;
         }
         .stats-container { 
             max-width: 1100px; 
@@ -266,7 +330,7 @@
             position: relative; 
             z-index: 1;
             min-width: 0;
-            contain: layout paint style; /* FIXED: Further isolation */
+            contain: layout paint style;
         }
         .stat-item { 
             text-align: center; 
@@ -276,7 +340,7 @@
             backdrop-filter: blur(10px); 
             transition: transform 0.3s;
             min-width: 0;
-            contain: layout paint style; /* FIXED: Prevents internal reflow from cascading */
+            contain: layout paint style;
         }
         .stat-item:hover { transform: translateY(-10px); }
         .stat-number { 
@@ -453,80 +517,14 @@
             align-items: center;
             gap: 6px;
         }
-        .fb-verified {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 16px;
-            height: 16px;
-            background: var(--fb-blue);
-            border-radius: 50%;
-        }
-        .fb-verified svg {
-            width: 10px;
-            height: 10px;
-            fill: white;
-        }
         
-        .fb-timestamp {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .fb-timestamp svg {
-            width: 12px;
-            height: 12px;
-            fill: var(--text-light);
-        }
-        
-        .fb-live-badge {
-            background: #E53935;
-            color: white;
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            animation: fbPulse 2s ease-in-out infinite;
-        }
-        
-        .fb-live-dot {
-            width: 6px;
-            height: 6px;
-            background: white;
-            border-radius: 50%;
-            animation: fbBlink 1.5s ease-in-out infinite;
-        }
-        
-        @keyframes fbPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.4); }
-            50% { box-shadow: 0 0 0 6px rgba(229, 57, 53, 0); }
-        }
-        
-        @keyframes fbBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-        
-        .fb-post-content {
-            padding: 0;
-        }
+        .fb-post-content { padding: 0; }
         
         .fb-post-text {
             padding: 18px 20px 15px;
             font-size: 0.95rem;
             color: var(--text-dark);
             line-height: 1.5;
-        }
-        .fb-post-text a {
-            color: var(--fb-blue);
-            font-weight: 600;
         }
         
         .fb-post-image {
@@ -539,105 +537,6 @@
             transition: filter 0.3s ease;
         }
         .fb-post-image:hover { filter: brightness(1.1); }
-        
-        .fb-post-image-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .fb-play-btn {
-            width: 60px;
-            height: 60px;
-            background: rgba(255,255,255,0.95);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.3s, background 0.3s;
-        }
-        .fb-play-btn:hover {
-            transform: scale(1.1);
-            background: var(--secondary-color);
-        }
-        .fb-play-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: var(--primary-color);
-            margin-left: 3px;
-        }
-        .fb-play-btn:hover svg { fill: white; }
-        
-        .fb-post-stats {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 20px;
-            border-top: 1px solid #edf2f7;
-            border-bottom: 1px solid #edf2f7;
-            font-size: 0.85rem;
-            color: var(--text-light);
-        }
-        
-        .fb-reactions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .fb-reaction-icons {
-            display: flex;
-        }
-        .fb-reaction-icon {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            margin-left: -4px;
-            border: 2px solid white;
-        }
-        .fb-reaction-icon:first-child { margin-left: 0; }
-        .fb-reaction-like { background: var(--fb-blue); color: white; }
-        .fb-reaction-love { background: #F44336; color: white; }
-        .fb-reaction-care { background: #FFEB3B; color: #333; }
-        
-        .fb-post-actions {
-            display: flex;
-            justify-content: space-around;
-            padding: 8px 15px;
-        }
-        
-        .fb-action-btn {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-light);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: none;
-            background: transparent;
-        }
-        .fb-action-btn:hover {
-            background: #f0f2f5;
-            color: var(--fb-blue);
-        }
-        .fb-action-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-        }
         
         .fb-follow-btn {
             display: flex;
@@ -705,9 +604,7 @@
             pointer-events: auto;
         }
         
-        .testimonial-image {
-            margin-bottom: 25px;
-        }
+        .testimonial-image { margin-bottom: 25px; }
         
         .testimonial-image img {
             width: 110px;
@@ -720,18 +617,9 @@
         }
         
         @keyframes testimonialFloat {
-            0% {
-                transform: translateY(0px);
-                box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-            }
-            50% {
-                transform: translateY(-15px);
-                box-shadow: 0 20px 30px rgba(0,0,0,0.4);
-            }
-            100% {
-                transform: translateY(0px);
-                box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-            }
+            0% { transform: translateY(0px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+            50% { transform: translateY(-15px); box-shadow: 0 20px 30px rgba(0,0,0,0.4); }
+            100% { transform: translateY(0px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
         }
         
         .testimonial-content {
@@ -917,27 +805,19 @@
         }
 
         /* =========================================
-           18. MOBILE RESPONSIVENESS (IMPROVED)
+           18. MOBILE RESPONSIVENESS (UPDATED: DROPDOWN HANDLING)
            ========================================= */
         @media (max-width: 768px) {
             h1 { font-size: 2rem; } 
             h2 { font-size: 1.75rem; } 
             .hero { 
-                height: 90vh; /* FIXED: Fixed height so slide text changes never resize the hero */
+                height: 90vh;
                 min-height: 720px; 
-                padding: 120px 15px 140px; /* extra bottom space above dots + controls */
+                padding: 120px 15px 140px;
             }
-            .hero h1 { 
-                font-size: 2rem; 
-                min-height: 3.5rem; /* FIXED: Mobile-specific min-height */
-            }
-            .hero p { 
-                font-size: 1.05rem; 
-                min-height: 3rem; /* FIXED: Mobile-specific min-height */
-            }
-            .hero-content {
-                min-height: 220px; /* FIXED: Mobile-specific min-height */
-            }
+            .hero h1 { font-size: 2rem; min-height: 3.5rem; }
+            .hero p { font-size: 1.05rem; min-height: 3rem; }
+            .hero-content { min-height: 220px; }
             .logo img { height: 70px; }
             .menu-toggle { display: block; }
             nav ul { 
@@ -950,162 +830,118 @@
                 background-color: var(--bg-white); 
                 box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
                 padding: 20px; 
-                gap: 20px; 
+                gap: 12px; 
                 text-align: center; 
                 border-top: 1px solid #eee; 
                 z-index: 999;
             }
             nav ul.active { display: flex; }
             nav .btn-primary { width: 100%; display: block; }
-            
-            /* IMPACT STATISTICS - PERFECT MOBILE DISPLAY */
-            .stats-container { 
-                grid-template-columns: repeat(2, 1fr); 
-                gap: 15px;
-                min-width: 0;
+
+            /* Mobile Dropdown Overrides */
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                opacity: 1;
+                visibility: visible;
+                box-shadow: none;
+                border: none;
+                padding: 5px 0 0 20px;
+                min-width: auto;
+                display: none;
+                background: transparent;
             }
             
-            .stat-item {
-                padding: 20px 10px;
-                min-width: 0;
+            .dropdown-menu::before { display: none; }
+
+            nav li.has-dropdown.open .dropdown-menu {
+                display: flex;
             }
             
-            .stat-number {
-                font-size: 2.5rem;
+            .dropdown-menu a {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+                color: var(--text-light);
+            }
+
+            .dropdown-menu a:hover {
+                background: var(--bg-light);
+                border-radius: 8px;
+                padding-left: 20px;
             }
             
-            .stat-label {
-                font-size: 0.95rem;
-            }
+            /* Impact Statistics Mobile */
+            .stats-container { grid-template-columns: repeat(2, 1fr); gap: 15px; min-width: 0; }
+            .stat-item { padding: 20px 10px; min-width: 0; }
+            .stat-number { font-size: 2.5rem; }
+            .stat-label { font-size: 0.95rem; }
             
-            .causes-grid,
-            .programs-grid,
-            .news-grid,
-            .fb-posts-grid { 
-                grid-template-columns: 1fr; 
-                gap: 20px;
-                padding: 0;
-            }
-            
-            .cause-card,
-            .program-card,
-            .news-card,
-            .fb-post-card {
-                width: 100%;
-                max-width: 100%;
-                margin: 0;
-            }
-            
+            .causes-grid, .programs-grid, .news-grid, .fb-posts-grid { grid-template-columns: 1fr; gap: 20px; padding: 0; }
+            .cause-card, .program-card, .news-card, .fb-post-card { width: 100%; max-width: 100%; margin: 0; }
             .why-us-container { grid-template-columns: 1fr; }
             .why-us-content h2 { text-align: center; }
             .experience-badge { left: 50%; transform: translateX(-50%); }
-            
             .newsletter-card { grid-template-columns: 1fr; padding: 20px; top: 40px; text-align: center; }
             .newsletter-content h2 { text-align: center; }
             .newsletter-form { max-width: 100%; flex-direction: column; border-radius: 15px; padding: 10px; }
             .newsletter-form input { width: 100%; }
             .newsletter-form button { width: 100%; }
             .newsletter-image img { max-width: 180px; }
-            
             .main-footer { padding-top: 70px; }
             .footer-grid { grid-template-columns: 1fr; gap: 30px; }
             .footer-brand { text-align: center; }
             .social-icons { justify-content: center; }
             .footer-bottom { flex-direction: column; text-align: center; }
 
-            /* Mobile: arrows flank the dots, WhatsApp in the bottom-right corner */
             .carousel-btn { bottom: 26px; width: 40px; height: 40px; font-size: 1.1rem; }
             .prev-btn { left: calc(50% - 106px); }
             .next-btn { left: calc(50% + 66px); }
 
             .scroll-top-btn { bottom: 20px; right: 20px; width: 45px; height: 45px; }
-            .whatsapp-float { 
-                bottom: 75px; 
-                right: 21px; 
-                width: 42px; 
-                height: 42px; 
-            }
+            .whatsapp-float { bottom: 75px; right: 21px; width: 42px; height: 42px; }
             .whatsapp-float svg { width: 24px; height: 24px; }
 
             .testimonial-content { padding: 25px 20px; }
             .testimonial-image img { width: 90px; height: 90px; }
-            
             .fb-post-image { height: 200px; }
             .fb-action-btn span { display: none; }
             .fb-action-btn { padding: 8px 12px; }
             
-            .causes-section,
-            .programs-section,
-            .news-section,
-            .fb-live-section,
-            .why-us-section,
-            .testimonials-section,
-            .faq-section,
-            .cta-section {
-                padding: 60px 15px;
-            }
+            .causes-section, .programs-section, .news-section, .fb-live-section, .why-us-section, .testimonials-section, .faq-section, .cta-section { padding: 60px 15px; }
         }
         
-        /* EXTRA SMALL SCREENS */
         @media (max-width: 380px) {
             .hero { padding: 100px 10px 140px; min-height: 760px; }
             .prev-btn { left: calc(50% - 100px); }
             .next-btn { left: calc(50% + 60px); }
-            .hero h1 { 
-                font-size: 1.7rem; 
-                min-height: 3rem;
-            }
-            .hero p { 
-                font-size: 0.95rem; 
-                min-height: 2.5rem;
-            }
-            .hero-content {
-                min-height: 180px;
-            }
+            .hero h1 { font-size: 1.7rem; min-height: 3rem; }
+            .hero p { font-size: 0.95rem; min-height: 2.5rem; }
+            .hero-content { min-height: 180px; }
             .cause-content, .program-content { padding: 20px; }
             .progress-labels { flex-direction: column; gap: 4px; }
-            
-            .stats-container {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-            
-            .stat-item {
-                padding: 15px 10px;
-            }
-            
-            .stat-number {
-                font-size: 2rem;
-            }
-            
-            .stat-label {
-                font-size: 0.85rem;
-            }
+            .stats-container { grid-template-columns: 1fr; gap: 10px; }
+            .stat-item { padding: 15px 10px; }
+            .stat-number { font-size: 2rem; }
+            .stat-label { font-size: 0.85rem; }
         }
 
         /* =========================================
-           19. EQUAL CARD SIZE: SUPPORT OUR CAUSES = OUR PROGRAMS
+           19. EQUAL CARD SIZE
            ========================================= */
-        /* Same grid width as Our Programs (removes the extra container padding) */
         .causes-section .container { max-width: 1100px; padding: 0; }
-
-        /* Same corner radius, border and minimum height on both card types */
-        .cause-card,
-        .program-card {
+        .cause-card, .program-card {
             border-radius: 15px;
             border: 2px solid transparent;
             display: flex;
             flex-direction: column;
             min-height: 560px;
         }
-        .cause-content,
-        .program-content { flex: 1; display: flex; flex-direction: column; }
+        .cause-content, .program-content { flex: 1; display: flex; flex-direction: column; }
         .cause-btn { margin-top: auto; }
         .program-link { margin-top: auto; align-self: flex-start; }
 
         @media (max-width: 768px) {
-            .cause-card,
-            .program-card { min-height: 0; }
+            .cause-card, .program-card { min-height: 0; }
         }
 
         /* =========================================
@@ -1145,9 +981,13 @@
             <nav>
                 <ul id="nav-list">
                     <li><a href="index.html" class="active home-link">Home</a></li>
-                    <li><a href="about-us.html">About Us</a></li>
-                    <li><a href="our-story.html">Our Story</a></li>
-                    <li><a href="vision.html">Vision & Mission</a></li>
+                    <li class="has-dropdown">
+                        <a href="about-us.html">About Us</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="our-story.html">Our Story</a></li>
+                            <li><a href="vision.html">Vision & Mission</a></li>
+                        </ul>
+                    </li>
                     <li><a href="our-impact.html">Our Impact</a></li>
                     <li><a href="contact us.html">Contact Us</a></li>
                     <li><a href="donate.html" class="btn btn-primary">Donate</a></li>
@@ -1199,7 +1039,7 @@
             <button class="dot" data-index="4" aria-label="Slide 5"></button>
         </div>
 
-</section>
+    </section>
 
     <!-- IMPACT STATISTICS SECTION -->
     <section class="impact-stats">
@@ -1219,7 +1059,6 @@
                 <p>Choose a specific project to support, or make a general donation to help us where it's needed most.</p>
             </div>
             <div class="causes-grid">
-                <!-- Cause 1 -->
                 <div class="cause-card">
                     <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image19.jpeg');">
                         <span class="cause-badge">Urgent</span>
@@ -1239,8 +1078,6 @@
                         <a href="donate.html#donate-frequency" class="btn btn-primary cause-btn">Donate to this Cause</a>
                     </div>
                 </div>
-
-                <!-- Cause 2 -->
                 <div class="cause-card">
                     <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image41.jpeg');">
                         <span class="cause-badge">Ongoing</span> 
@@ -1260,8 +1097,6 @@
                         <a href="donate.html#donate-frequency" class="btn btn-primary cause-btn">Donate to this Cause</a>
                     </div>
                 </div>
-
-                <!-- Cause 3 -->
                 <div class="cause-card">
                     <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image35.jpeg');">
                         <span class="cause-badge">New</span>
@@ -1281,8 +1116,6 @@
                         <a href="donate.html#donate-frequency" class="btn btn-primary cause-btn">Donate to this Cause</a>
                     </div>
                 </div>
-
-                <!-- Cause 4 -->
                 <div class="cause-card">
                     <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image39.jpeg');">
                         <span class="cause-badge">Critical</span>
@@ -1302,8 +1135,6 @@
                         <a href="donate.html#donate-frequency" class="btn btn-primary cause-btn">Donate to this Cause</a>
                     </div>
                 </div>
-
-                <!-- Cause 5 -->
                 <div class="cause-card">
                     <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image37.jpeg');">
                         <span class="cause-badge">Ongoing</span>
@@ -1323,8 +1154,6 @@
                         <a href="donate.html#donate-frequency" class="btn btn-primary cause-btn">Donate to this Cause</a>
                     </div>
                 </div>
-
-                <!-- Cause 6 -->
                 <div class="cause-card">
                     <div class="cause-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image12.jpeg');">
                         <span class="cause-badge">Urgent</span>
@@ -1348,7 +1177,7 @@
         </div>
     </section>
 
-    <!-- PROGRAMS PREVIEW SECTION (6 CARDS) -->
+    <!-- PROGRAMS PREVIEW SECTION -->
     <section class="programs-section">
         <div class="section-header">
             <h2>Our Programs</h2>
@@ -1379,8 +1208,6 @@
                     <a href="#" class="program-link">Learn More →</a>
                 </div>
             </div>
-
-            <!-- Program 4 -->
             <div class="program-card">
                 <div class="program-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image44.jpeg');"></div>
                 <div class="program-content">
@@ -1389,8 +1216,6 @@
                     <a href="#" class="program-link">Learn More →</a>
                 </div>
             </div>
-
-            <!-- Program 5 -->
             <div class="program-card">
                 <div class="program-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image20.jpeg');"></div>
                 <div class="program-content">
@@ -1399,8 +1224,6 @@
                     <a href="#" class="program-link">Learn More →</a>
                 </div>
             </div>
-
-            <!-- Program 6 -->
             <div class="program-card">
                 <div class="program-image" role="button" tabindex="0" aria-label="View larger photo" style="background-image: url('assets/project-djf-images/image42.jpeg');"></div>
                 <div class="program-content">
@@ -1420,14 +1243,13 @@
                 <p>We are driven by love, guided by expertise, and committed to creating measurable impact in the lives of Sierra Leone's most vulnerable children.</p>
                 <ul class="feature-list">
                     <li class="feature-item"><div class="feature-icon">❤️</div><div class="feature-text"><h3>Child-Centered Approach</h3><p>Every decision we make puts the needs and wellbeing of children first.</p></div></li>
-                    <li class="feature-item"><div class="feature-icon"></div><div class="feature-text"><h3>Expert Healthcare Partners</h3><p>We collaborate with experienced medical professionals to deliver the best care.</p></div></li>
+                    <li class="feature-item"><div class="feature-icon">🏥</div><div class="feature-text"><h3>Expert Healthcare Partners</h3><p>We collaborate with experienced medical professionals to deliver the best care.</p></div></li>
                     <li class="feature-item"><div class="feature-icon">🌍</div><div class="feature-text"><h3>Sustainable Impact</h3><p>We focus on long-term solutions that create lasting change in communities.</p></div></li>
-                    <li class="feature-item"><div class="feature-icon"></div><div class="feature-text"><h3>Transparent Operations</h3><p>We maintain complete transparency in how we use every donation.</p></div></li>
+                    <li class="feature-item"><div class="feature-icon">🤝</div><div class="feature-text"><h3>Transparent Operations</h3><p>We maintain complete transparency in how we use every donation.</p></div></li>
                 </ul>
             </div>
             <div class="why-us-image">
                 <img src="assets/project-djf-images/image4.jpeg" alt="Children smiling and playing">
-                <!-- EDIT: replace [Year] with the year the foundation was founded -->
                 <div class="experience-badge"><span class="years">[Year]</span><span class="text">Year<br>Founded</span></div>
             </div>
         </div>
@@ -1467,13 +1289,12 @@
         </div>
     </section>
 
-    <!-- FACEBOOK UPDATES SECTION (EDIT: replace the link, photos and text with your real Facebook posts) -->
+    <!-- FACEBOOK UPDATES SECTION -->
     <section class="fb-live-section">
         <div class="fb-section-header">
             <h2>📺 Facebook Updates</h2>
             <p>Stay connected with our community! Follow our page for announcements, event updates, and moments from the field.</p>
         </div>
-        
         <div class="fb-posts-grid">
             <div class="fb-post-card">
                 <div class="fb-post-header">
@@ -1493,7 +1314,6 @@
                     View on Facebook
                 </a>
             </div>
-
             <div class="fb-post-card">
                 <div class="fb-post-header">
                     <div class="fb-avatar">DJF</div>
@@ -1512,7 +1332,6 @@
                     View on Facebook
                 </a>
             </div>
-
             <div class="fb-post-card">
                 <div class="fb-post-header">
                     <div class="fb-avatar">DJF</div>
@@ -1531,7 +1350,6 @@
                     View on Facebook
                 </a>
             </div>
-
         </div>
     </section>
 
@@ -1539,7 +1357,6 @@
     <section class="testimonials-section">
         <div class="container">
             <h2>Stories of Hope & Impact</h2>
-            
             <div class="testimonial-slider-container">
                 <div class="testimonial-slider" id="testimonialSlider">
                     <div class="testimonial-slide active">
@@ -1552,7 +1369,6 @@
                             <div class="testimonial-role">Mother from Freetown</div>
                         </div>
                     </div>
-                    
                     <div class="testimonial-slide">
                         <div class="testimonial-image">
                             <img src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=200&q=80" alt="Dr. Ibrahim S.">
@@ -1563,7 +1379,6 @@
                             <div class="testimonial-role">Pediatric Nurse</div>
                         </div>
                     </div>
-                    
                     <div class="testimonial-slide">
                         <div class="testimonial-image">
                             <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Sarah M.">
@@ -1625,7 +1440,6 @@
             <div class="newsletter-content">
                 <h2>Subscribe to our newsletter to get updates on our latest programs</h2>
                 <p>Stay informed about our initiatives, success stories, and ways you can help children in Sierra Leone.</p>
-                <!-- EDIT: replace YOUR_NEWSLETTER_FORM_ID with your real Formspree form ID -->
                 <form class="newsletter-form" id="newsletterForm" action="https://formspree.io/f/YOUR_NEWSLETTER_FORM_ID" method="POST">
                     <input type="email" name="email" placeholder="Enter your email address" aria-label="Email address for newsletter" autocomplete="email" required>
                     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;">
@@ -1663,8 +1477,8 @@
                     <ul>
                         <li><a href="about-us.html">About Us</a></li>
                         <li><a href="our-story.html">Our Story</a></li>
+                        <li><a href="vision.html">Vision & Mission</a></li>
                         <li><a href="our-impact.html">Our Impact</a></li>
-                        <li><a href="#">Our Team</a></li>
                         <li><a href="#">Careers</a></li>
                     </ul>
                 </div>
@@ -1718,10 +1532,10 @@
         </div>
     </footer>
 
-    <!-- FLOATING WHATSAPP BUTTON (fixed: follows the user while scrolling) -->
+    <!-- FLOATING WHATSAPP BUTTON -->
     <a href="https://wa.me/+23278383134" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-        </a>
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
 
     <!-- SCROLL TO TOP BUTTON -->
     <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
@@ -1736,7 +1550,22 @@
         const menuToggle = document.getElementById('mobile-menu');
         const navList = document.getElementById('nav-list');
         menuToggle.addEventListener('click', () => { navList.classList.toggle('active'); });
-        document.querySelectorAll('#nav-list a').forEach(link => { link.addEventListener('click', () => { navList.classList.remove('active'); }); });
+        document.querySelectorAll('#nav-list a').forEach(link => {
+            // Don't close menu when clicking dropdown parent links on mobile - let the dropdown handle it
+            if (!link.parentElement.classList.contains('has-dropdown') || window.innerWidth > 768) {
+                link.addEventListener('click', () => { navList.classList.remove('active'); });
+            }
+        });
+
+        // Mobile Dropdown Toggle
+        document.querySelectorAll('.has-dropdown > a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    this.parentElement.classList.toggle('open');
+                }
+            });
+        });
 
         // Hero Carousel Logic
         const slides = document.querySelectorAll('.carousel-slide-bg');
@@ -1765,15 +1594,8 @@
             currentSlide = index;
         }
 
-        function nextSlide() {
-            let next = (currentSlide + 1) % slides.length;
-            updateSlide(next);
-        }
-
-        function prevSlide() {
-            let prev = (currentSlide - 1 + slides.length) % slides.length;
-            updateSlide(prev);
-        }
+        function nextSlide() { updateSlide((currentSlide + 1) % slides.length); }
+        function prevSlide() { updateSlide((currentSlide - 1 + slides.length) % slides.length); }
 
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function startCarousel() {
@@ -1783,31 +1605,15 @@
         }
 
         dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                clearInterval(slideInterval);
-                updateSlide(index);
-                startCarousel();
-            });
+            dot.addEventListener('click', () => { clearInterval(slideInterval); updateSlide(index); startCarousel(); });
         });
 
         const prevBtn = document.querySelector('.prev-btn');
         const nextBtn = document.querySelector('.next-btn');
-
-        prevBtn.addEventListener('click', () => {
-            clearInterval(slideInterval);
-            prevSlide();
-            startCarousel();
-        });
-
-        nextBtn.addEventListener('click', () => {
-            clearInterval(slideInterval);
-            nextSlide();
-            startCarousel();
-        });
-
+        prevBtn.addEventListener('click', () => { clearInterval(slideInterval); prevSlide(); startCarousel(); });
+        nextBtn.addEventListener('click', () => { clearInterval(slideInterval); nextSlide(); startCarousel(); });
         startCarousel();
 
-        // Pause the banner while someone is hovering or focused on it (desktop)
         const heroEl = document.querySelector('.hero');
         if (window.matchMedia('(hover: hover)').matches) {
             heroEl.addEventListener('mouseenter', () => clearInterval(slideInterval));
@@ -1818,21 +1624,8 @@
 
         // Scroll to Top Logic
         const scrollTopBtn = document.getElementById('scrollTopBtn');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.add('show');
-            } else {
-                scrollTopBtn.classList.remove('show');
-            }
-        });
-
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
+        window.addEventListener('scroll', () => { scrollTopBtn.classList.toggle('show', window.scrollY > 300); });
+        scrollTopBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
         // GITHUB PAGES URL CLEANER
         function cleanUrlToIndex() {
@@ -1862,7 +1655,7 @@
             });
         });
 
-        // CREATIVE & PROTECTED LIGHTBOX LOGIC
+        // LIGHTBOX LOGIC
         const lightbox = document.createElement('div');
         lightbox.id = 'lightbox';
         lightbox.className = 'lightbox-modal';
@@ -1891,26 +1684,12 @@
         });
 
         document.querySelectorAll('.cause-image, .program-image, .fb-post-image').forEach(div => {
-            div.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); div.click(); }
-            });
+            div.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); div.click(); } });
         });
 
-        lightboxClose.addEventListener('click', (e) => {
-            e.stopPropagation();
-            lightbox.classList.remove('active');
-        });
-
-        lightbox.addEventListener('click', () => {
-            lightbox.classList.remove('active');
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-                lightbox.classList.remove('active');
-            }
-        });
-
+        lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); lightbox.classList.remove('active'); });
+        lightbox.addEventListener('click', () => { lightbox.classList.remove('active'); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('active')) { lightbox.classList.remove('active'); } });
         lightboxImg.addEventListener('contextmenu', (e) => e.preventDefault());
         lightboxImg.addEventListener('dragstart', (e) => e.preventDefault());
         lightboxOverlay.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -1919,90 +1698,43 @@
         document.addEventListener('keyup', (e) => {
             if (e.key === 'PrintScreen') {
                 lightboxImg.style.filter = 'blur(30px) brightness(0.2)';
-                setTimeout(() => {
-                    lightboxImg.style.filter = 'none';
-                }, 1500);
+                setTimeout(() => { lightboxImg.style.filter = 'none'; }, 1500);
             }
         });
 
         // BANNER CAROUSEL PROTECTION
         document.querySelectorAll('.carousel-slide-bg').forEach(slide => {
-            slide.addEventListener('contextmenu', (e) => {
-                e.preventDefault();
-                return false;
-            });
-            
-            slide.addEventListener('dragstart', (e) => {
-                e.preventDefault();
-                return false;
-            });
+            slide.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+            slide.addEventListener('dragstart', (e) => { e.preventDefault(); return false; });
+            slide.setAttribute('draggable', 'false');
         });
-
         document.querySelectorAll('.carousel-protect-overlay').forEach(overlay => {
-            overlay.addEventListener('contextmenu', (e) => {
-                e.preventDefault();
-                return false;
-            });
-            
-            overlay.addEventListener('dragstart', (e) => {
-                e.preventDefault();
-                return false;
-            });
+            overlay.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+            overlay.addEventListener('dragstart', (e) => { e.preventDefault(); return false; });
         });
-
-        const heroSection = document.querySelector('.hero');
-        heroSection.addEventListener('contextmenu', (e) => {
-            if (e.target.closest('.carousel-container')) {
-                e.preventDefault();
-                return false;
-            }
+        document.querySelector('.hero').addEventListener('contextmenu', (e) => {
+            if (e.target.closest('.carousel-container')) { e.preventDefault(); return false; }
         });
-
         document.addEventListener('keyup', (e) => {
             if (e.key === 'PrintScreen') {
-                slides.forEach(slide => {
-                    slide.style.filter = 'blur(30px) brightness(0.2)';
-                });
-                
-                setTimeout(() => {
-                    slides.forEach(slide => {
-                        slide.style.filter = 'none';
-                    });
-                }, 1500);
+                slides.forEach(slide => { slide.style.filter = 'blur(30px) brightness(0.2)'; });
+                setTimeout(() => { slides.forEach(slide => { slide.style.filter = 'none'; }); }, 1500);
             }
-        });
-
-        document.querySelectorAll('.carousel-slide-bg').forEach(slide => {
-            slide.setAttribute('draggable', 'false');
         });
 
         // TESTIMONIAL SLIDER LOGIC
         const testiSlides = document.querySelectorAll('.testimonial-slide');
         let currentTesti = 0;
         let testiInterval;
-
-        function showTestimonial(index) {
-            testiSlides.forEach(slide => slide.classList.remove('active'));
-            testiSlides[index].classList.add('active');
-            currentTesti = index;
-        }
-
-        function nextTestimonial() {
-            let next = (currentTesti + 1) % testiSlides.length;
-            showTestimonial(next);
-        }
-
-        function startTestiCarousel() {
-            testiInterval = setInterval(nextTestimonial, 6000);
-        }
-
+        function showTestimonial(index) { testiSlides.forEach(s => s.classList.remove('active')); testiSlides[index].classList.add('active'); currentTesti = index; }
+        function nextTestimonial() { showTestimonial((currentTesti + 1) % testiSlides.length); }
+        function startTestiCarousel() { testiInterval = setInterval(nextTestimonial, 6000); }
         const testiContainer = document.querySelector('.testimonial-slider-container');
         testiContainer.addEventListener('mouseenter', () => clearInterval(testiInterval));
         testiContainer.addEventListener('mouseleave', startTestiCarousel);
-
         startTestiCarousel();
         
-        // NEWSLETTER SIGN-UP (shows success only if the form was really sent)
+        // NEWSLETTER SIGN-UP
         const newsletterForm = document.getElementById('newsletterForm');
         const newsletterStatus = document.getElementById('newsletterStatus');
         newsletterForm.addEventListener('submit', async (e) => {
@@ -2012,11 +1744,7 @@
             newsletterStatus.textContent = '';
             btn.disabled = true;
             try {
-                const res = await fetch(newsletterForm.action, {
-                    method: 'POST',
-                    body: new FormData(newsletterForm),
-                    headers: { 'Accept': 'application/json' }
-                });
+                const res = await fetch(newsletterForm.action, { method: 'POST', body: new FormData(newsletterForm), headers: { 'Accept': 'application/json' } });
                 if (!res.ok) throw new Error('Request failed');
                 newsletterForm.reset();
                 newsletterStatus.textContent = 'Thank you for subscribing!';
