@@ -195,14 +195,17 @@
 
         /* =========================================
            5. HERO SECTION & CAROUSEL
+           PROFESSIONAL BANNER SIZE: a balanced height that scales with the screen
+           (never cut off), top padding clears the fixed header, bottom padding
+           clears the slider controls, and the text block can never be clipped.
            ========================================= */
         .hero { 
             color: white; 
             text-align: center; 
-            padding: 150px 20px 130px;
+            padding: 150px 20px 110px;
             position: relative; 
-            height: 80vh;
-            min-height: 560px;
+            height: auto;
+            min-height: clamp(660px, 90vh, 840px);
             display: flex; 
             align-items: center; 
             justify-content: center; 
@@ -276,11 +279,12 @@
             max-width: 800px;
             width: 100%;
             min-height: 280px;
+            margin: auto; /* centres the text, and never lets it get pushed under the header when space is tight */
         }
         
         .hero h1 { 
             color: white; 
-            font-size: 3rem; 
+            font-size: clamp(2.1rem, 4vw, 3rem); 
             margin-bottom: 20px; 
             line-height: 1.2; 
             text-shadow: 0 2px 10px rgba(0,0,0,0.3);
@@ -288,7 +292,7 @@
         }
         .hero p { 
             color: rgba(255,255,255,0.95); 
-            font-size: 1.25rem; 
+            font-size: clamp(1.05rem, 1.6vw, 1.25rem); 
             max-width: 750px; 
             margin: 0 auto 35px auto; 
             text-shadow: 0 1px 5px rgba(0,0,0,0.3);
@@ -853,8 +857,8 @@
             h1 { font-size: 2rem; } 
             h2 { font-size: 1.75rem; } 
             .hero { 
-                height: 90vh;
-                min-height: 720px; 
+                height: auto;
+                min-height: 720px;
                 padding: 120px 15px 140px;
             }
             .hero h1 { font-size: 2rem; min-height: 3.5rem; }
