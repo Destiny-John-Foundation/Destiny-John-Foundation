@@ -53,7 +53,7 @@
         .btn-outline:hover { background-color: var(--primary-color); color: white; }
 
         /* =========================================
-           2. HEADER & NAVIGATION (same as home page)
+           2. HEADER & NAVIGATION
            ========================================= */
         header { background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 2px 15px rgba(26, 54, 93, 0.08); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 12px 0; transition: all 0.3s ease; }
         header.scrolled { box-shadow: 0 4px 20px rgba(26, 54, 93, 0.15); padding: 8px 0; background-color: rgba(255, 255, 255, 0.98); }
@@ -152,7 +152,7 @@
         .js .reveal.in-view { opacity: 1; transform: none; }
 
         /* =========================================
-           5. VIDEO SECTION (NEW)
+           5. VIDEO SECTION
            ========================================= */
         .video-section {
             padding: 90px 20px 100px;
@@ -172,6 +172,7 @@
             box-shadow: 0 10px 30px rgba(26, 54, 93, 0.1);
             transition: transform 0.4s ease, box-shadow 0.4s ease;
             cursor: pointer;
+            display: block;
         }
         .video-card:hover {
             transform: translateY(-6px);
@@ -275,6 +276,10 @@
             align-items: center;
             gap: 5px;
         }
+        .video-card:focus-visible {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 3px;
+        }
 
         /* =========================================
            6. CALL TO ACTION
@@ -310,7 +315,7 @@
         body.lb-open { overflow: hidden; }
 
         /* =========================================
-           8. NEWSLETTER + FOOTER (same as home page)
+           8. NEWSLETTER + FOOTER
            ========================================= */
         .newsletter-wrapper { background-color: var(--bg-white); padding: 40px 20px 0; position: relative; }
         .newsletter-card { max-width: 1100px; margin: 0 auto; background: linear-gradient(135deg, var(--primary-color) 0%, #2c5282 100%); border-radius: 20px; padding: 30px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 25px; align-items: center; position: relative; top: 60px; z-index: 10; box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.4); }
@@ -497,12 +502,6 @@
                 <button type="button" class="filter-chip" data-filter="youth" aria-pressed="false">Youth</button>
             </div>
 
-            <!--
-                EDIT: To add a photo, copy one <figure class="gallery-item"> block below.
-                Change: data-category (healthcare / education / nutrition / community / youth),
-                data-title, data-desc, the image path and the alt text.
-                Categories are based on where each photo is used on the website - adjust as needed.
-            -->
             <div class="gallery-grid" id="galleryGrid">
 
                 <figure class="gallery-item reveal" data-category="healthcare" data-title="Pediatric Healthcare" data-desc="Caring for children under five in underserved communities.">
@@ -653,7 +652,7 @@
             <p class="empty-note" id="emptyNote">No photos in this category yet. Please check back soon.</p>
         </section>
 
-        <!-- VIDEO SECTION (NEW) -->
+        <!-- VIDEO SECTION -->
         <section class="video-section">
             <div class="section-intro reveal">
                 <span class="eyebrow">Watch Our Work</span>
@@ -662,7 +661,8 @@
             </div>
 
             <div class="video-grid">
-                <div class="video-card reveal">
+                <!-- Video 1: Real YouTube Link -->
+                <a href="https://youtu.be/vYH6Sw3A-BA?list=RDvYH6Sw3A-BA" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Medical Outreach in Freetown">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image19.jpeg" alt="Medical outreach video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -679,9 +679,10 @@
                             <span>Oct 2026</span>
                         </div>
                     </div>
-                </div>
+                </a>
 
-                <div class="video-card reveal">
+                <!-- Video 2: Real YouTube Link -->
+                <a href="https://youtu.be/jSKfbtnHieI?list=RDvYH6Sw3A-BA" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Back to School Drive">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image41.jpeg" alt="Education support video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -698,9 +699,10 @@
                             <span>Sep 2026</span>
                         </div>
                     </div>
-                </div>
+                </a>
 
-                <div class="video-card reveal">
+                <!-- Video 3: Real YouTube Link -->
+                <a href="https://youtu.be/CJ6sHaL79J8?list=RDCJ6sHaL79J8" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Training Healthcare Heroes">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image33.jpeg" alt="Healthcare worker training video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -717,9 +719,10 @@
                             <span>Aug 2026</span>
                         </div>
                     </div>
-                </div>
+                </a>
 
-                <div class="video-card reveal">
+                <!-- Video 4: Add your YouTube link here -->
+                <a href="#" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Clean Water for Rural Villages">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image39.jpeg" alt="Clean water initiative video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -736,9 +739,10 @@
                             <span>Jul 2026</span>
                         </div>
                     </div>
-                </div>
+                </a>
 
-                <div class="video-card reveal">
+                <!-- Video 5: Add your YouTube link here -->
+                <a href="#" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Voices of Hope">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image4.jpeg" alt="Community stories video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -755,9 +759,10 @@
                             <span>Jun 2026</span>
                         </div>
                     </div>
-                </div>
+                </a>
 
-                <div class="video-card reveal">
+                <!-- Video 6: Add your YouTube link here -->
+                <a href="#" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Mentorship in Action">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image44.jpeg" alt="Youth mentorship video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -774,7 +779,7 @@
                             <span>May 2026</span>
                         </div>
                     </div>
-                </div>
+                </a>
             </div>
         </section>
 
