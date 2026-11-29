@@ -172,7 +172,10 @@
             box-shadow: 0 10px 30px rgba(26, 54, 93, 0.1);
             transition: transform 0.4s ease, box-shadow 0.4s ease;
             cursor: pointer;
-            display: block;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
         }
         .video-card:hover {
             transform: translateY(-6px);
@@ -282,7 +285,99 @@
         }
 
         /* =========================================
-           6. CALL TO ACTION
+           6. VIDEO MODAL (NEW)
+           ========================================= */
+        .video-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(10, 10, 20, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .video-modal.open {
+            display: flex;
+            animation: lbFade 0.3s ease;
+        }
+        .video-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            background: black;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            animation: modalZoomIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes modalZoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .video-modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .video-modal-close:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.1);
+        }
+        .video-modal-close:focus-visible {
+            outline: 3px solid var(--secondary-color);
+            outline-offset: 3px;
+        }
+        .video-modal-iframe-wrap {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+        }
+        .video-modal-iframe-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .video-modal-info {
+            padding: 20px 25px;
+            background: white;
+        }
+        .video-modal-info h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .video-modal-info p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+        body.video-modal-open {
+            overflow: hidden;
+        }
+
+        /* =========================================
+           7. CALL TO ACTION
            ========================================= */
         .cta-section { padding: 90px 20px; background: linear-gradient(135deg, var(--accent-sun) 0%, #f6e05e 100%); text-align: center; position: relative; overflow: hidden; }
         .cta-section::before { content: '❤️'; position: absolute; font-size: 20rem; opacity: 0.05; top: 50%; left: 50%; transform: translate(-50%, -50%); }
@@ -293,7 +388,7 @@
         .cta-buttons .btn { padding: 18px 40px; font-size: 1.1rem; }
 
         /* =========================================
-           7. LIGHTBOX VIEWER
+           8. LIGHTBOX VIEWER
            ========================================= */
         .lb { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 70px 80px 40px; background: rgba(10, 10, 20, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
         .lb.open { display: flex; animation: lbFade 0.3s ease; }
@@ -315,7 +410,7 @@
         body.lb-open { overflow: hidden; }
 
         /* =========================================
-           8. NEWSLETTER + FOOTER
+           9. NEWSLETTER + FOOTER
            ========================================= */
         .newsletter-wrapper { background-color: var(--bg-white); padding: 40px 20px 0; position: relative; }
         .newsletter-card { max-width: 1100px; margin: 0 auto; background: linear-gradient(135deg, var(--primary-color) 0%, #2c5282 100%); border-radius: 20px; padding: 30px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 25px; align-items: center; position: relative; top: 60px; z-index: 10; box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.4); }
@@ -362,12 +457,12 @@
         .scroll-top-btn.show { opacity: 1; visibility: visible; transform: translateY(0); }
 
         /* =========================================
-           9. ACCESSIBILITY
+           10. ACCESSIBILITY
            ========================================= */
         .skip-link { position: absolute; left: 16px; top: -60px; background: var(--primary-color); color: white; padding: 10px 18px; border-radius: 8px; font-weight: 600; z-index: 3000; transition: top 0.2s; }
         .skip-link:focus { top: 12px; }
         a:focus-visible, button:focus-visible, .menu-toggle:focus-visible, input:focus-visible { outline: 3px solid var(--secondary-color); outline-offset: 3px; }
-        .lb-btn:focus-visible { outline-color: white; }
+        .lb-btn:focus-visible, .video-modal-close:focus-visible { outline-color: white; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -375,7 +470,7 @@
         }
 
         /* =========================================
-           10. RESPONSIVE
+           11. RESPONSIVE
            ========================================= */
         @media (hover: none) {
             .gallery-overlay { opacity: 1; background: linear-gradient(180deg, rgba(26,54,93,0) 55%, rgba(15,35,70,0.85) 100%); padding: 16px; }
@@ -418,6 +513,11 @@
             .lb-close { top: 12px; right: 12px; }
             .lb-img-wrap img { max-height: calc(100vh - 240px); }
             .lb-caption { padding: 0 54px; }
+
+            .video-modal { padding: 15px; }
+            .video-modal-close { top: -45px; right: 0; font-size: 1.6rem; }
+            .video-modal-info { padding: 15px 18px; }
+            .video-modal-info h3 { font-size: 1.1rem; }
 
             .newsletter-card { grid-template-columns: 1fr; padding: 20px; top: 40px; text-align: center; }
             .newsletter-content h2 { text-align: center; }
@@ -661,8 +761,8 @@
             </div>
 
             <div class="video-grid">
-                <!-- Video 1: Real YouTube Link -->
-                <a href="https://youtu.be/vYH6Sw3A-BA?list=RDvYH6Sw3A-BA" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Medical Outreach in Freetown">
+                <!-- Video 1 -->
+                <button type="button" class="video-card reveal" data-video-id="vYH6Sw3A-BA" data-video-title="Medical Outreach in Freetown" data-video-desc="Watch our team provide free pediatric care to over 200 children in underserved communities." aria-label="Play video: Medical Outreach in Freetown">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image19.jpeg" alt="Medical outreach video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -679,10 +779,10 @@
                             <span>Oct 2026</span>
                         </div>
                     </div>
-                </a>
+                </button>
 
-                <!-- Video 2: Real YouTube Link -->
-                <a href="https://youtu.be/jSKfbtnHieI?list=RDvYH6Sw3A-BA" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Back to School Drive">
+                <!-- Video 2 -->
+                <button type="button" class="video-card reveal" data-video-id="jSKfbtnHieI" data-video-title="Back to School Drive" data-video-desc="See how we distributed 1,200 school kits to children across three districts in Sierra Leone." aria-label="Play video: Back to School Drive">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image41.jpeg" alt="Education support video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -699,10 +799,10 @@
                             <span>Sep 2026</span>
                         </div>
                     </div>
-                </a>
+                </button>
 
-                <!-- Video 3: Real YouTube Link -->
-                <a href="https://youtu.be/CJ6sHaL79J8?list=RDCJ6sHaL79J8" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Training Healthcare Heroes">
+                <!-- Video 3 -->
+                <button type="button" class="video-card reveal" data-video-id="CJ6sHaL79J8" data-video-title="Training Healthcare Heroes" data-video-desc="Meet the 50+ community health workers we trained to provide sustainable pediatric care." aria-label="Play video: Training Healthcare Heroes">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image33.jpeg" alt="Healthcare worker training video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -719,10 +819,10 @@
                             <span>Aug 2026</span>
                         </div>
                     </div>
-                </a>
+                </button>
 
-                <!-- Video 4: Add your YouTube link here -->
-                <a href="#" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Clean Water for Rural Villages">
+                <!-- Video 4 -->
+                <button type="button" class="video-card reveal" data-video-id="" data-video-title="Clean Water for Rural Villages" data-video-desc="Watch how we built 15 community wells, transforming access to safe drinking water." aria-label="Play video: Clean Water for Rural Villages">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image39.jpeg" alt="Clean water initiative video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -739,10 +839,10 @@
                             <span>Jul 2026</span>
                         </div>
                     </div>
-                </a>
+                </button>
 
-                <!-- Video 5: Add your YouTube link here -->
-                <a href="#" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Voices of Hope">
+                <!-- Video 5 -->
+                <button type="button" class="video-card reveal" data-video-id="" data-video-title="Voices of Hope" data-video-desc="Hear directly from families whose lives have been transformed by our programs." aria-label="Play video: Voices of Hope">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image4.jpeg" alt="Community stories video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -759,10 +859,10 @@
                             <span>Jun 2026</span>
                         </div>
                     </div>
-                </a>
+                </button>
 
-                <!-- Video 6: Add your YouTube link here -->
-                <a href="#" target="_blank" rel="noopener noreferrer" class="video-card reveal" aria-label="Watch video: Mentorship in Action">
+                <!-- Video 6 -->
+                <button type="button" class="video-card reveal" data-video-id="" data-video-title="Mentorship in Action" data-video-desc="See how our mentorship program is empowering young people with skills and confidence." aria-label="Play video: Mentorship in Action">
                     <div class="video-thumbnail">
                         <img src="assets/project-djf-images/image44.jpeg" alt="Youth mentorship video thumbnail" loading="lazy">
                         <div class="video-play-btn">
@@ -779,7 +879,7 @@
                             <span>May 2026</span>
                         </div>
                     </div>
-                </a>
+                </button>
             </div>
         </section>
 
@@ -907,6 +1007,20 @@
             </figcaption>
         </figure>
         <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo">&#10095;</button>
+    </div>
+
+    <!-- VIDEO MODAL (NEW) -->
+    <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
+        <div class="video-modal-content">
+            <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video player">&times;</button>
+            <div class="video-modal-iframe-wrap" id="videoModalIframeWrap">
+                <!-- YouTube iframe will be injected here -->
+            </div>
+            <div class="video-modal-info">
+                <h3 id="videoModalTitle"></h3>
+                <p id="videoModalDesc"></p>
+            </div>
+        </div>
     </div>
 
     <!-- SCROLL TO TOP -->
@@ -1086,6 +1200,79 @@
         document.querySelectorAll('.gallery-btn img').forEach(img => {
             img.addEventListener('contextmenu', (e) => e.preventDefault());
             img.addEventListener('dragstart', (e) => e.preventDefault());
+        });
+
+        /* ---------- VIDEO MODAL (NEW) ---------- */
+        const videoModal = document.getElementById('videoModal');
+        const videoModalClose = document.getElementById('videoModalClose');
+        const videoModalIframeWrap = document.getElementById('videoModalIframeWrap');
+        const videoModalTitle = document.getElementById('videoModalTitle');
+        const videoModalDesc = document.getElementById('videoModalDesc');
+        const videoCards = document.querySelectorAll('.video-card');
+        let videoLastFocus = null;
+
+        function openVideoModal(videoId, title, desc) {
+            videoLastFocus = document.activeElement;
+            videoModalTitle.textContent = title;
+            videoModalDesc.textContent = desc;
+            // Embed YouTube with autoplay and modest branding
+            videoModalIframeWrap.innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1" 
+                    title="${title}" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            `;
+            videoModal.classList.add('open');
+            document.body.classList.add('video-modal-open');
+            videoModalClose.focus();
+        }
+
+        function closeVideoModal() {
+            videoModal.classList.remove('open');
+            document.body.classList.remove('video-modal-open');
+            // Remove iframe to stop video playback
+            videoModalIframeWrap.innerHTML = '';
+            if (videoLastFocus && typeof videoLastFocus.focus === 'function') videoLastFocus.focus();
+        }
+
+        videoCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const videoId = card.dataset.videoId;
+                const title = card.dataset.videoTitle;
+                const desc = card.dataset.videoDesc;
+                if (videoId) {
+                    openVideoModal(videoId, title, desc);
+                } else {
+                    // Fallback for videos without YouTube IDs - show alert or open external link
+                    alert('This video will be available soon. Please check back later!');
+                }
+            });
+        });
+
+        videoModalClose.addEventListener('click', closeVideoModal);
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) closeVideoModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!videoModal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeVideoModal();
+            // Trap focus within modal
+            if (e.key === 'Tab') {
+                const focusable = videoModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
         });
 
         /* ---------- Newsletter ---------- */
