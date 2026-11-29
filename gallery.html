@@ -285,7 +285,7 @@
         }
 
         /* =========================================
-           6. VIDEO MODAL (NEW)
+           6. VIDEO MODAL (UPDATED CLOSE BUTTON)
            ========================================= */
         .video-modal {
             position: fixed;
@@ -303,6 +303,39 @@
             display: flex;
             animation: lbFade 0.3s ease;
         }
+        @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* NEW: Prominent Close Button */
+        .video-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3010;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            line-height: 1;
+        }
+        .video-modal-close:hover {
+            background: var(--primary-color);
+            transform: scale(1.1) rotate(90deg);
+        }
+        .video-modal-close:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 3px;
+        }
+
         .video-modal-content {
             position: relative;
             width: 100%;
@@ -316,32 +349,6 @@
         @keyframes modalZoomIn {
             from { transform: scale(0.9); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
-        }
-        .video-modal-close {
-            position: absolute;
-            top: -50px;
-            right: 0;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 2rem;
-            cursor: pointer;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-        .video-modal-close:hover {
-            background: rgba(255, 255, 255, 0.15);
-            transform: scale(1.1);
-        }
-        .video-modal-close:focus-visible {
-            outline: 3px solid var(--secondary-color);
-            outline-offset: 3px;
         }
         .video-modal-iframe-wrap {
             position: relative;
@@ -392,7 +399,6 @@
            ========================================= */
         .lb { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 70px 80px 40px; background: rgba(10, 10, 20, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
         .lb.open { display: flex; animation: lbFade 0.3s ease; }
-        @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
         .lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: 100%; max-height: 100%; }
         .lb-img-wrap { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 0 40px rgba(255, 138, 128, 0.35), 0 0 80px rgba(26, 54, 93, 0.6); user-select: none; -webkit-user-select: none; }
         .lb-img-wrap img { max-width: min(90vw, 1100px); max-height: calc(100vh - 220px); object-fit: contain; display: block; pointer-events: none; animation: lbZoom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -462,7 +468,7 @@
         .skip-link { position: absolute; left: 16px; top: -60px; background: var(--primary-color); color: white; padding: 10px 18px; border-radius: 8px; font-weight: 600; z-index: 3000; transition: top 0.2s; }
         .skip-link:focus { top: 12px; }
         a:focus-visible, button:focus-visible, .menu-toggle:focus-visible, input:focus-visible { outline: 3px solid var(--secondary-color); outline-offset: 3px; }
-        .lb-btn:focus-visible, .video-modal-close:focus-visible { outline-color: white; }
+        .lb-btn:focus-visible { outline-color: white; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -514,8 +520,13 @@
             .lb-img-wrap img { max-height: calc(100vh - 240px); }
             .lb-caption { padding: 0 54px; }
 
-            .video-modal { padding: 15px; }
-            .video-modal-close { top: -45px; right: 0; font-size: 1.6rem; }
+            .video-modal-close {
+                top: 10px;
+                right: 10px;
+                width: 44px;
+                height: 44px;
+                font-size: 1.5rem;
+            }
             .video-modal-info { padding: 15px 18px; }
             .video-modal-info h3 { font-size: 1.1rem; }
 
@@ -1009,10 +1020,12 @@
         <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo">&#10095;</button>
     </div>
 
-    <!-- VIDEO MODAL (NEW) -->
+    <!-- VIDEO MODAL (UPDATED) -->
     <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
+        <!-- Prominent Close Button -->
+        <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video player">&times;</button>
+        
         <div class="video-modal-content">
-            <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Close video player">&times;</button>
             <div class="video-modal-iframe-wrap" id="videoModalIframeWrap">
                 <!-- YouTube iframe will be injected here -->
             </div>
@@ -1202,7 +1215,7 @@
             img.addEventListener('dragstart', (e) => e.preventDefault());
         });
 
-        /* ---------- VIDEO MODAL (NEW) ---------- */
+        /* ---------- VIDEO MODAL ---------- */
         const videoModal = document.getElementById('videoModal');
         const videoModalClose = document.getElementById('videoModalClose');
         const videoModalIframeWrap = document.getElementById('videoModalIframeWrap');
@@ -1233,7 +1246,7 @@
         function closeVideoModal() {
             videoModal.classList.remove('open');
             document.body.classList.remove('video-modal-open');
-            // Remove iframe to stop video playback
+            // Remove iframe to stop video playback completely
             videoModalIframeWrap.innerHTML = '';
             if (videoLastFocus && typeof videoLastFocus.focus === 'function') videoLastFocus.focus();
         }
@@ -1246,17 +1259,21 @@
                 if (videoId) {
                     openVideoModal(videoId, title, desc);
                 } else {
-                    // Fallback for videos without YouTube IDs - show alert or open external link
+                    // Fallback for videos without YouTube IDs
                     alert('This video will be available soon. Please check back later!');
                 }
             });
         });
 
+        // Close button click
         videoModalClose.addEventListener('click', closeVideoModal);
+        
+        // Click outside to close
         videoModal.addEventListener('click', (e) => {
             if (e.target === videoModal) closeVideoModal();
         });
 
+        // Keyboard navigation for video modal
         document.addEventListener('keydown', (e) => {
             if (!videoModal.classList.contains('open')) return;
             if (e.key === 'Escape') closeVideoModal();
